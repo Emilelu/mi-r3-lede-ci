@@ -22,6 +22,8 @@ env:
   TURBOACC_SHA: d27cdc8ce2513e2caebda0fb60d8fddcd82eca01
   # Runner ships CMake 4.x, which rejects old cmake_minimum_required() in host tools.
   CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+  # Prefer the fast OpenWrt CDN before slower per-package mirrors.
+  DOWNLOAD_MIRROR: "https://sources.cdn.openwrt.org"
 
 jobs:
   build:
@@ -102,7 +104,7 @@ jobs:
 
       - name: Download source packages
         working-directory: lede
-        timeout-minutes: 12
+        timeout-minutes: 25
         run: |
           set -o pipefail
           if ! make download -j16 V=s > download.log 2>&1; then
