@@ -20,6 +20,8 @@ env:
   # Last luci-app-turboacc commit before it was removed from coolsnowwolf/luci
   # on 2026-10-29; restored into feeds/luci before feeds install.
   TURBOACC_SHA: d27cdc8ce2513e2caebda0fb60d8fddcd82eca01
+  # Runner ships CMake 4.x, which rejects old cmake_minimum_required() in host tools.
+  CMAKE_POLICY_VERSION_MINIMUM: "3.5"
 
 jobs:
   build:
