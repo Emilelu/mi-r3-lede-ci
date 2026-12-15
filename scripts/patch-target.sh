@@ -62,5 +62,11 @@ mkdir -p "$LEDE_DIR/files/etc/uci-defaults"
 install -m 0755 "$REPO_DIR/files/etc/uci-defaults/zz-miwifi-r3-tuning" \
   "$LEDE_DIR/files/etc/uci-defaults/zz-miwifi-r3-tuning"
 
+# Linux 5.10 audit headers lack AUDIT_ARCH_LOONGARCH64, which newer procd
+# references unconditionally in jail/seccomp-oci.c.
+mkdir -p "$LEDE_DIR/package/system/procd/patches"
+install -m 0644 "$REPO_DIR/patches/procd/003-seccomp-oci-compat-old-headers.patch" \
+  "$LEDE_DIR/package/system/procd/patches/003-seccomp-oci-compat-old-headers.patch"
+
 echo "--- patched device definition ---"
 sed -n '/^define Device\/xiaomi_miwifi-r3$/,/^TARGET_DEVICES += xiaomi_miwifi-r3$/p' "$MK"

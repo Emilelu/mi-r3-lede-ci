@@ -1,0 +1,13 @@
+--- a/jail/seccomp-oci.c
++++ b/jail/seccomp-oci.c
+@@ -35,6 +35,10 @@
+ #include "seccomp-oci.h"
+ #include "../syscall-names.h"
+ #include "seccomp-syscalls-helpers.h"
++
++#ifndef AUDIT_ARCH_LOONGARCH64
++#define AUDIT_ARCH_LOONGARCH64 0xC0000102
++#endif
+ 
+ static uint32_t resolve_action(char *actname)
+ {

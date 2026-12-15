@@ -122,7 +122,7 @@ jobs:
         working-directory: lede
         run: |
           set -o pipefail
-          make -j2 V=s > build.log 2>&1 || {
+          make -j4 V=s > build.log 2>&1 || {
             echo "BUILD FAILED; last 200 log lines:"
             tail -n 200 build.log
             exit 1
