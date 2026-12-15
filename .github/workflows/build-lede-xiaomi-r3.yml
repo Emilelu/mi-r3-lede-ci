@@ -100,15 +100,20 @@ jobs:
 
       - name: Download source packages
         working-directory: lede
+        timeout-minutes: 12
         run: |
           set -o pipefail
-          if ! make download -j8 V=s > download.log 2>&1; then
-            echo "First download pass failed, retrying with -j4 ..."
+          if ! make download -j16 V=s > download.log 2>&1; then
+            echo "First download pass failed, retrying failed files with -j4 ..."
             if ! make download -j4 V=s >> download.log 2>&1; then
-              tail -n 120 download.log
+              echo "=== download.log tail ==="
+              tail -n 160 download.log
+              echo "=== failed/missing files ==="
+              grep -E "ERROR|failed|Failed|No such file|hash mismatch|Hash mismatch" download.log | tail -n 80 || true
               exit 1
             fi
           fi
+          echo "Downloaded files: $(find dl -maxdepth 1 -type f | wc -l), size: $(du -sh dl | awk '{print $1}')"
           tail -n 20 download.log
 
       - name: Compile firmware
