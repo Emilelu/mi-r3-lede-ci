@@ -2,6 +2,10 @@ CONFIG_TARGET_ramips=y
 CONFIG_TARGET_ramips_mt7620=y
 CONFIG_TARGET_ramips_mt7620_DEVICE_xiaomi_miwifi-r3=y
 # CONFIG_KERNEL_KALLSYMS is not set
+# KPROBES (selected by BPF_EVENTS) selects KALLSYMS in Linux 5.10; disable both.
+# CONFIG_KERNEL_BPF_EVENTS is not set
+# CONFIG_KERNEL_KPROBES is not set
+# CONFIG_KERNEL_FTRACE is not set
 
 # Core LuCI and required feature packages
 CONFIG_PACKAGE_luci=y
