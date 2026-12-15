@@ -1,0 +1,20 @@
+#!/bin/sh
+# Runs late in /etc/uci-defaults ordering (after the "turboacc" script).
+# Sets safe MT7620 software flow offload, BBR and a 64 MiB Zram swap.
+
+uci -q set turboacc.config.fastpath='flow_offloading'
+uci -q set turboacc.config.fastpath_fo_hw='0'
+uci -q set turboacc.config.fullcone='0'
+uci -q set turboacc.config.tcpcca='bbr'
+uci -q commit turboacc
+
+uci -q set system.@system[0].zram_size_mb='64'
+uci -q set system.@system[0].zram_comp_algo='lzo'
+uci -q commit system
+
+/etc/init.d/zram enable >/dev/null 2>&1
+/etc/init.d/zram restart >/dev/null 2>&1
+/etc/init.d/turboacc enable >/dev/null 2>&1
+/etc/init.d/turboacc restart >/dev/null 2>&1
+
+exit 0
