@@ -38,3 +38,13 @@
 3. 电脑改回 DHCP，访问 `http://192.168.1.1`（root / password）。
 4. LuCI → 系统 → 备份与升级 → 刷写新固件，上传 `...-squashfs-sysupgrade.bin`，**取消“保留配置”**，刷入并等待 3–5 分钟。
 5. 重启后访问 `http://192.168.1.1` 配置 PassWall 节点等。
+
+## 实战记录与复现脚本（已脱敏）
+
+从云编译、刷机、PassWall 分流、电脑 WinNAT/TUN、双上行 ECMP、双频 Wi-Fi 到最终“只走主路由”方案的全过程，以及涉及的可复用脚本，见：
+
+- [`docs/r3-ops-journey.md`](docs/r3-ops-journey.md)：完整折腾记录、参数、验证结果、性能结论与回滚方式
+- [`deploy/pc/`](deploy/pc/)：电脑侧 WinNAT、R3 LAN 路由、ICS 误配置恢复脚本
+- [`deploy/r3/`](deploy/r3/)：双上行 ECMP / 主路由单上行切换、网络/防火墙/无线/PassWall 配置脚本
+
+仓库中的文档和脚本已脱敏：不包含真实 SSID、Wi-Fi 密码、路由器密码、代理节点/域名/地址或订阅信息；配置脚本通过环境变量读取凭据，请勿把真实配置备份提交到 Git。

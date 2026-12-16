@@ -1,0 +1,14 @@
+#!/bin/sh
+# /etc/hotplug.d/iface/99-dualwan-ecmp
+# Re-apply the routing choice after WAN/WWAN interface events. netifd may
+# replace the default route after ifup, so run twice with a short delay.
+
+[ "$ACTION" = "ifup" ] || [ "$ACTION" = "ifupdate" ] || exit 0
+
+case "$INTERFACE" in
+  wan|wwan)
+    (sleep 2; /usr/local/sbin/dualwan-ecmp.sh; sleep 4; /usr/local/sbin/dualwan-ecmp.sh) &
+    ;;
+esac
+
+exit 0

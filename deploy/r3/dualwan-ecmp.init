@@ -1,0 +1,17 @@
+#!/bin/sh /etc/rc.common
+# /etc/init.d/dualwan-ecmp
+# Applies R3 ECMP / main-only routing after boot and on manual start.
+
+START=99
+
+boot() {
+  (sleep 8; /usr/local/sbin/dualwan-ecmp.sh) &
+}
+
+start() {
+  (sleep 3; /usr/local/sbin/dualwan-ecmp.sh) &
+}
+
+reload() {
+  /usr/local/sbin/dualwan-ecmp.sh
+}
